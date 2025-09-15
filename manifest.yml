@@ -1,0 +1,4 @@
+name: netlify-plugin-send-webmentions
+inputs:
+  - name: feed
+    description: "Filename for your RSS or JSON feed to check (Default: feed.xml)"

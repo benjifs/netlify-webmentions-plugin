@@ -1,0 +1,27 @@
+{
+  "name": "netlify-webmentions-plugin",
+  "version": "1.0.0",
+  "description": "Check your sites local feed and sends webmentions for new posts after your site builds",
+  "main": "index.js",
+  "keywords": [
+    "webmention",
+    "webmentions",
+    "netlify",
+    "netlify-plugin"
+  ],
+  "author": "Benji Encalada Mora (https://benji.dog)",
+  "homepage": "https://github.com/benjifs/netlify-webmentions-plugin",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/benjifs/netlify-webmentions-plugin.git"
+  },
+  "bugs": {
+    "url": "https://github.com/benjifs/netlify-webmentions-plugin/issues"
+  },
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@benjifs/wm": "^1.6.0",
+    "xml2js": "^0.6.2"
+  }
+}

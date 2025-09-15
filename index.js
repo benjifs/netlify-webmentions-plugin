@@ -36,7 +36,7 @@ const fetchFeed = async (url) => {
 const sources = []
 
 export async function onPostBuild({ constants, inputs, utils: { cache } }) {
-	const feed = inputs.feed || FEED_FILENAME || 'feed.xml'
+	const feed = inputs?.feed || FEED_FILENAME || 'feed.xml'
 	let latest
 	if (await cache.restore(LATEST_CHECKED)) {
 		latest = await fileRead(LATEST_CHECKED)
@@ -44,11 +44,16 @@ export async function onPostBuild({ constants, inputs, utils: { cache } }) {
 	}
 	if (!latest) {
 		console.log(`Reading active feed: ${URL}/${feed}`)
-		const currentFeed = await fetchFeed(`${URL}/${feed}`)
-		if (!currentFeed?.items)
-			return console.log(`No items found in ${URL}/${feed}. Exiting!`)
-		latest = currentFeed.items[0].id
-		console.log(`Latest item in feed: ${latest}`)
+		try {
+			const currentFeed = await fetchFeed(`${URL}/${feed}`)
+			if (!currentFeed?.items)
+				return console.log(`No items found in ${URL}/${feed}. Exiting!`)
+			latest = currentFeed.items[0].id
+			console.log(`Latest item in feed: ${latest}`)
+		} catch (err) {
+			console.error(err?.message)
+			return
+		}
 	}
 
 	const newestFeed = await fileRead(`./${constants.PUBLISH_DIR}/${feed}`)

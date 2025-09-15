@@ -1,6 +1,6 @@
 {
   "name": "netlify-webmentions-plugin",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Check your sites local feed and sends webmentions for new posts after your site builds",
   "main": "index.js",
   "keywords": [
